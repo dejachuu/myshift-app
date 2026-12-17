@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const UI_VERSION = '2.0.0';
+  const UI_VERSION = '2.0.1';
   const R = window.Roster;
   const N = window.MyShiftNative || null;
   const HEADLESS = /[?&]headless=1/.test(location.search);
@@ -393,6 +393,8 @@
     const names = S.roster.people.map(p => `<button class="${p.key === R.norm(s.name) ? 'on' : ''}" data-pick="${esc(p.name)}">${esc(p.name)}</button>`).join('');
     const leads = [30, 60, 90, 120].map(v => `<button class="${s.lead === v ? 'on' : ''}" data-lead="${v}">${v < 60 ? v + ' min' : v / 60 + ' h'}</button>`).join('');
     const upd = N && N.updateStatus ? N.updateStatus() : '';
+    let problem = '';
+    try { problem = N && N.lastProblem ? N.lastProblem() : ''; } catch (e) { problem = ''; }
     return `${topbar(false, 'Settings')}
       <div class="stagger">
       <div class="card">
@@ -415,6 +417,9 @@
         ${upd ? `<br><span style="color:var(--accent)">${esc(upd)}</span>` : ''}
         ${N && N.checkForUpdate ? '<button class="ghost" data-go="check-update">Check for app update</button>' : ''}
       </div>
+      ${problem ? `<div class="card about"><div class="eyebrow" style="color:#FF8A8A">Last problem</div>
+        <pre class="problem">${esc(problem)}</pre>
+        <button class="ghost" data-go="clear-problem">Clear</button></div>` : ''}
       </div>`;
   }
 
@@ -564,6 +569,7 @@
       case 'team-today': S.teamDate = t; render(true); break;
       case 'save': saveFromForm(); break;
       case 'check-update': N.checkForUpdate(); toast('Checking for an app update…'); break;
+      case 'clear-problem': if (N && N.clearProblem) N.clearProblem(); render(false); break;
     }
   });
 
