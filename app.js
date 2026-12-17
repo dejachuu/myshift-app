@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const UI_VERSION = '2.0.1';
+  const UI_VERSION = '2.0.3';
   const R = window.Roster;
   const N = window.MyShiftNative || null;
   const HEADLESS = /[?&]headless=1/.test(location.search);
@@ -520,6 +520,8 @@
     render(true, k < 0 ? 'back' : 'fwd');
     haptic(6);
   }
+
+  window.onUpdateResult = msg => { if (msg) toast(msg); if (S.screen === 'settings') render(false); };
 
   window.handleBack = () => {
     if (closeSheet()) return true;
