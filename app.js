@@ -1,4 +1,4 @@
-/* My Shift - the app's screens. Loaded fresh from GitHub each time the app opens. */
+/* Shift Tracker - the app's screens. Loaded fresh from GitHub each time the app opens. */
 (function () {
   'use strict';
 
@@ -287,7 +287,7 @@
 
   function topbar(home, title) {
     if (home) {
-      return `<div class="topbar">${PLANT}<h1>My Shift</h1>
+      return `<div class="topbar">${PLANT}<h1>Shift Tracker</h1>
         <button class="icon-btn ${S.syncing ? 'spin' : ''}" data-go="refresh" aria-label="Refresh">${ICON.refresh}</button>
         <button class="icon-btn" data-go="settings" aria-label="Settings">${ICON.gear}</button></div>`;
     }
