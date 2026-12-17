@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const UI_VERSION = '2.0.3';
+  const UI_VERSION = '2.0.4';
   const R = window.Roster;
   const N = window.MyShiftNative || null;
   const HEADLESS = /[?&]headless=1/.test(location.search);
@@ -12,6 +12,7 @@
     url: '',  // the APK supplies the default sheet link (see Store.java)
     remind: true,
     lead: 60,
+    hidden: [],
     hours: 'M=07:00-17:00, A=11:00-21:00, N=16:00-02:00, E=14:00-00:00',
   };
 
@@ -108,8 +109,12 @@
     });
   }
 
-  let hidden = [];
-  try { hidden = N && N.hiddenNames ? JSON.parse(N.hiddenNames()) : []; } catch (e) { hidden = []; }
+  // Names to leave out of the app. Older APKs supply them; keep them saved on the phone from then on.
+  try {
+    const fromApk = N && N.hiddenNames ? JSON.parse(N.hiddenNames()) : [];
+    if (fromApk.length) { S.settings.hidden = fromApk; saveSettings(); }
+  } catch (e) { /* ignore */ }
+  const hidden = S.settings.hidden || [];
 
   function loadCached() {
     S.roster = R.parse(localStorage.getItem('ms.csv') || '', new Date(), hidden);
